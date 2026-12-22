@@ -5,13 +5,14 @@ import { t } from './i18n.js';
 import { calendarArt, cranes, ICON } from './art.js';
 import { fujiSVG } from './fuji.js';
 import { sfx, buzz, particles } from './fx.js';
+import { barsOver } from './bars.js';
 import { addCustom } from './places-api.js';
 
 const es = () => S.lang === 'es';
 const T = (a, b) => (es() ? a : b);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const layer = (cls, html) => { const d = document.createElement('div'); d.className = `layer ${cls}`; d.innerHTML = html; document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('in')); return d; };
-const leave = async (d) => { d.classList.remove('in'); await wait(420); d.remove(); };
+const layer = (cls, html) => { const d = document.createElement('div'); d.className = `layer ${cls}`; d.innerHTML = html; document.body.appendChild(d); const c = cls.split(' ')[0]; barsOver(c === 'welcome' ? 'LIGHT' : 'DARK', c === 'welcome' ? 'LIGHT' : 'DARK'); requestAnimationFrame(() => d.classList.add('in')); return d; };
+const leave = async (d) => { d.classList.remove('in'); await wait(420); d.remove(); if (!document.querySelector('.layer')) barsOver(null); };
 
 // Textual, tal y como la aprobó Juan. Siempre en inglés.
 const LETTER = ['Julia,',
