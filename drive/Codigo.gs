@@ -79,7 +79,7 @@ function sync(P, q) {
     const ya = planes.filter(function (s) { return s.id === p.id; })[0];
     if (ya && Number(ya.actualizado || 0) >= Number(p.updated || 0)) return;
     const s = sitios.filter(function (x) { return x.id === p.place; })[0];
-    const o = { id: p.id, sitio: p.place, fecha: p.date, hecho: p.done ? 'si' : '', fecha_hecho: p.doneDate, foto: p.photo, archivo_foto: p.fileId, actualizado: p.updated, borrado: p.deleted ? 'si' : '', nombre_sitio: s ? s.nombre : (ya ? ya.nombre_sitio : '') };
+    const o = { id: p.id, sitio: p.place, fecha: p.date, hecho: p.done ? 'si' : '', fecha_hecho: p.doneDate, foto: p.photo, archivo_foto: p.fileId, actualizado: p.updated, borrado: p.deleted ? 'si' : '', nombre_sitio: s ? s.nombre : (p.name || '') };
     o._fila = ya ? ya._fila : B.getLastRow() + 1; escribir(B, PLAN, o._fila, o); if (ya) planes[planes.indexOf(ya)] = o; else planes.push(o);
   });
   return { ok: true, places: sitios.filter(function (s) { return s.id && s.nombre; }).map(deFila),

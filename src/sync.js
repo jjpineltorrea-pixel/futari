@@ -22,7 +22,7 @@ async function run() {
   }
   // 2. Cambios de la lista. El Drive devuelve la lista completa.
   const sent = { ...S.dirty }, at = Date.now();
-  let r = await call({ op: 'sync', places: S.custom.filter((c) => sent[c.id]), plans: S.plans.filter((p) => sent[p.id]) });
+  let r = await call({ op: 'sync', places: S.custom.filter((c) => sent[c.id]), plans: S.plans.filter((p) => sent[p.id]).map((p) => ({ ...p, name: get(p.place)?.name || '' })) });
   // Hoja recién creada: se rellena con los sitios de la app.
   if (!r.places.some((x) => PLACES.some((p) => p.id === x.id))) r = await call({ op: 'sync', places: PLACES, plans: [] });
   S.sheet = r.places;

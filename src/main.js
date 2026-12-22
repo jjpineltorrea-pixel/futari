@@ -174,17 +174,17 @@ VIEWS.surprise = (el) => {
     <path d="M24 176H236V360Q236 382 214 382H46Q24 382 24 360Z" class="g2"/><text x="130" y="207" text-anchor="middle" class="gt" lang="ja">ふたり</text>
     <g class="crank"><circle cx="130" cy="256" r="35" fill="#f4f7fb"/><rect x="100" y="248" width="60" height="16" rx="8" class="g1"/><circle cx="130" cy="256" r="6" fill="#f4f7fb"/></g>
     <path d="M88 312H172V366H88Z" fill="#0f1f3b"/><path d="M82 362H178V372H82Z" fill="#f4f7fb"/><g class="ball">${cap(130, 342, 21, col, 24)}</g></svg></div>
-    <p class="hint">&nbsp;</p><footer class="foot"><button class="btn">${t('crank')}</button></footer>`;
-  const g = $('.gacha', el), bt = $('.btn', el), hint = $('.hint', el);
+    <footer class="foot"><button class="btn">${t('crank')}</button></footer>`;
+  const g = $('.gacha', el), bt = $('.btn', el);
   const turn = async () => {
     if (st !== 'idle') return; st = 'run'; bt.disabled = true; g.classList.add('turn'); sfx('crank'); buzz(true);
     await new Promise((r) => setTimeout(r, 1000)); if (!g.isConnected) return; sfx('drop'); buzz(); g.classList.add('fell');
     res = P.surprise(wx, S.lastSurprise); S.lastSurprise = res.p.id; save();
-    await new Promise((r) => setTimeout(r, 800)); st = 'ready'; hint.textContent = t('tapCap'); bt.disabled = false; bt.textContent = t('tapCap');
+    await new Promise((r) => setTimeout(r, 800)); st = 'ready'; bt.disabled = false; bt.textContent = t('tapCap');
   };
   const openCap = () => { if (st !== 'ready') return; st = 'open'; sfx('open'); buzz(true);
     const o = document.createElement('div'); o.className = 'reveal'; o.style.setProperty('--cap', col);
-    o.innerHTML = `<div class="half a"></div><div class="half b"></div><div class="rc">${card(res.p, `<span class="miss why">${t(res.why)}</span>`)}<button class="btn ghost">${t('another')}</button></div>`; el.appendChild(o);
+    o.innerHTML = `<div class="half a"></div><div class="half b"></div><div class="rc">${card(res.p, res.why === 'r_season' ? '' : `<span class="miss why">${t(res.why)}</span>`)}<button class="btn ghost">${t('another')}</button></div>`; el.appendChild(o);
     $('.pcard', o).onclick = () => { stack.pop(); go('place', res.p.id); }; $('.btn', o).onclick = () => render(); };
   bt.onclick = () => (st === 'ready' ? openCap() : turn()); g.onclick = bt.onclick;
 };
