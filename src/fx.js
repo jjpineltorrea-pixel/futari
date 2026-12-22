@@ -36,7 +36,7 @@ export const buzz = (heavy) => { Haptics.impact({ style: heavy ? ImpactStyle.Med
 export function particles(host, { kind = 'snow', n = 70 } = {}) {
   const cv = document.createElement('canvas'); cv.className = 'fx'; host.appendChild(cv);
   const g = cv.getContext('2d'); let W, H, run = true, last = performance.now();
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
   const size = () => { W = host.clientWidth; H = host.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener('resize', size);
   const R = Math.random, ps = [];

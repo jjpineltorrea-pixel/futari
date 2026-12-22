@@ -2,7 +2,7 @@ import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
-import { StatusBar, Style } from '@capacitor/status-bar';
+import { bars } from './bars.js';
 import { S, load, save, uid, today, daysBetween, touch } from './store.js';
 import { $, $$, esc, toast, modal } from './ui.js';
 import { t, fmtDate, loc } from './i18n.js';
@@ -30,7 +30,7 @@ function back() {
 function home() { stack = ['home']; render(); }
 function render() {
   const top = stack[stack.length - 1], [v, arg] = Array.isArray(top) ? top : [top];
-  app.innerHTML = ''; const scr = document.createElement('main'); scr.className = `screen v-${v}`; app.appendChild(scr); VIEWS[v](scr, arg); hydrate(scr);
+  app.innerHTML = ''; const scr = document.createElement('main'); scr.className = `screen v-${v}`; app.appendChild(scr); VIEWS[v](scr, arg); hydrate(scr); bars(v === 'home' || v === 'place' ? 'DARK' : 'LIGHT', 'LIGHT');
 }
 const head = (title, sub = '') => `<header class="head"><button class="ib" data-act="back" aria-label="${t('back')}">${ICON.back}</button><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
 app.addEventListener('click', (e) => { if (e.target.closest('[data-act=back]')) { buzz(); back(); } });
@@ -48,7 +48,7 @@ const stamp = (p) => (p.back ? `<span class="hanko" title="${esc(t('backWith'))}
 const open = (url) => { if (native) window.location.href = url; else window.open(url, '_blank'); };
 
 // ---------- Portada ----------
-function theme() { document.documentElement.dataset.dye = S.dye; document.documentElement.lang = S.lang; if (native) StatusBar.setStyle({ style: Style.Dark }).catch(() => {}); }
+function theme() { document.documentElement.dataset.dye = S.dye; document.documentElement.lang = S.lang; }
 const tile = (k, ic, pat, cls = '') => `<button class="tile ${cls}" data-go="${k}" data-tour="${k}" style="--pat:${PATTERNS[pat].replace(/"/g, "'")}"><span class="ti">${ICON[ic]}</span><b>${t(k)}</b><small>${t(k + 'S')}</small></button>`;
 VIEWS.home = (el) => {
   const left = daysBetween(today(), MOVE), n = Math.abs(left);
@@ -184,7 +184,7 @@ VIEWS.surprise = (el) => {
   };
   const openCap = () => { if (st !== 'ready') return; st = 'open'; sfx('open'); buzz(true);
     const o = document.createElement('div'); o.className = 'reveal'; o.style.setProperty('--cap', col);
-    o.innerHTML = `<div class="half a"></div><div class="half b"></div><div class="rc">${card(res.p, res.why === 'r_season' ? '' : `<span class="miss why">${t(res.why)}</span>`)}<button class="btn ghost">${t('another')}</button></div>`; el.appendChild(o);
+    o.innerHTML = `<div class="half a"></div><div class="half b"></div><div class="rc">${card(res.p, res.why === 'r_season' ? '' : `<span class="miss why">${t(res.why)}</span>`)}<button class="btn ghost">${t('another')}</button></div>`; el.appendChild(o); bars('DARK', 'DARK');
     $('.pcard', o).onclick = () => { stack.pop(); go('place', res.p.id); }; $('.btn', o).onclick = () => render(); };
   bt.onclick = () => (st === 'ready' ? openCap() : turn()); g.onclick = bt.onclick;
 };
