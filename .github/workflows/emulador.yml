@@ -1,0 +1,27 @@
+name: Probar en Android
+on: { push: { branches: [prueba] } }
+permissions: { contents: write }
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run build && npx cap sync android && cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon && cp app/build/outputs/apk/release/app-release.apk ../Futari.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: false
+          script: bash prueba.sh
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout -B capturas; git add -f cap/*; git commit -qm capturas; git push -f origin capturas
