@@ -1,0 +1,7 @@
+12-22 11:14:23.019  4401  4414 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-22 11:14:23.092  1020  1096 W Looper  : Slow delivery took 33ms wmshell.anim app=com.android.systemui main=false group=TOP_APP h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@6a13fb3 m=0
+12-22 11:14:34.863  4401  4401 I Choreographer: Skipped 484 frames!  The application may be doing too much work on its main thread.
+12-22 11:14:51.793  2948  3038 W DialerVvmExecutorImpl: com.android.dialer.voicemail.service.impl.scheduler.VvmExecutorImpl.executeWorkOnCarrierService:444 Could not complete vvm work with action: SYNC. Error: [GeneralFailureReason: UNSPECIFIED, RestFailureReason: GBA_AUTHENTICATION_FAILURE_FEATURE_NOT_SUPPORTED, OmtpFailureReason: OMTP_UNSPECIFIED] for ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} [CONTEXT disable_client_error_logging=true enable_persistent_logger=true ]
+12-22 11:14:59.104  4401  4401 I Choreographer: Skipped 155 frames!  The application may be doing too much work on its main thread.
+12-22 11:14:59.738  4401  4401 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+14.09 9.39 3.77 1/2745 5098
