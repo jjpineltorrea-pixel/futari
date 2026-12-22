@@ -1,0 +1,49 @@
+# Compila la APK de Futari en cada cambio y la publica como "Release".
+# La app comprueba esta página para avisar de que hay versión nueva.
+name: Compilar APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'drive/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Número de versión
+        run: echo "BUILD_NUMBER=${{ github.run_number }}" >> "$GITHUB_ENV"
+      - name: Preparar la app web
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "../Futari.apk"
+      - name: Publicar versión
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ env.BUILD_NUMBER }}
+          name: Futari 1.0.${{ env.BUILD_NUMBER }}
+          body: |
+            Descarga el archivo **Futari.apk** de aquí abajo e instálalo en el móvil.
+            Si ya tienes Futari, se instala encima y conservas vuestros sitios y recuerdos.
+          files: Futari.apk
+          make_latest: true
